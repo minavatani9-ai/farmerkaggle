@@ -176,6 +176,7 @@ struct Solver{
 // helper targets are also in R; they are ok to be built but not required. They remain required in loop; fine.
 static vector<u64> parseArr(const string&s){ vector<u64> v; u64 cur=0; bool in=false; for(char ch:s){ if(isdigit(ch)){cur=cur*10+(ch-'0');in=true;} else if(in){v.push_back(cur);cur=0;in=false;} } if(in) v.push_back(cur); return v; }
 static vector<string> splitCSV(const string&l){ vector<string> r; string cur; bool q=false; for(char ch:l){ if(ch=='"') q=!q; else if(ch==','&&!q){r.push_back(cur);cur.clear();} else cur+=ch; } r.push_back(cur); return r; }
+#ifndef NOMAIN
 int main(int argc,char**argv){
   string path=argv[1]; string outp=argv[2]; int lo=argc>3?atoi(argv[3]):0, hi=argc>4?atoi(argv[4]):1000000; int nth=argc>5?atoi(argv[5]):4;
   ifstream f(path); string line; getline(f,line); vector<Puzzle> ps;
@@ -191,3 +192,4 @@ int main(int argc,char**argv){
   vector<thread> th; for(int i=0;i<nth;i++) th.emplace_back(work); for(auto&t:th) t.join();
   ofstream o(outp); o<<"id,program\n"; long tot=0; for(int i=lo;i<hi;i++){ o<<res[i]<<"\n"; tot+=max(0,len[i]); } fprintf(stderr,"TOTAL %ld\n",tot);
 }
+#endif
