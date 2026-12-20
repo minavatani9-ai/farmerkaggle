@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 santa2026/solver
 santa2026/improve
+santa2026/window
